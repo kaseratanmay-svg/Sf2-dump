@@ -1,0 +1,17 @@
+name: Dump
+on: [workflow_dispatch]
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Il2CppDumper
+        run: |
+          wget https://github.com/Perfare/Il2CppDumper/releases/download/v6.7.46/Il2CppDumper-v6.7.46.zip
+          unzip Il2CppDumper-v6.7.46.zip
+          chmod +x Il2CppDumper
+          ./Il2CppDumper libil2cpp.so global-metadata.dat ./Output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dump
+          path: Output/dump.cs
